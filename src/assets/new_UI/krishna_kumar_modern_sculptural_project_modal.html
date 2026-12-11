@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Detail — PathBuddy | Krishna Kumar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#1E293B',
+            'light-primary-hover': '#0F172A',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-soft': '#E6EBF2',
+            'light-on-primary-soft': '#1E293B',
+            'light-surface': '#F5F6F8',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-bento': '#EAEDF2',
+            'light-ink-card': '#141821',
+            'light-on-ink': '#F8FAFC',
+            'light-on-ink-muted': '#94A3B8',
+            'light-ink-divider': '#283040',
+            'light-on-surface': '#111827',
+            'light-on-surface-muted': '#4B5563',
+            'light-outline': '#CBD5E1',
+            'light-outline-subtle': '#E2E8F0',
+            'light-status-dot': '#22C55E',
+            'light-status-text': '#86EFAC',
+            'dark-primary': '#93C5FD',
+            'dark-primary-hover': '#BFDBFE',
+            'dark-on-primary': '#0F172A',
+            'dark-primary-soft': '#1E293B',
+            'dark-on-primary-soft': '#E2E8F0',
+            'dark-surface': '#0D1017',
+            'dark-surface-card': '#141821',
+            'dark-surface-bento': '#1C222E',
+            'dark-ink-card': '#1C222E',
+            'dark-on-ink': '#F8FAFC',
+            'dark-on-ink-muted': '#94A3B8',
+            'dark-ink-divider': '#2D3648',
+            'dark-on-surface': '#F1F5F9',
+            'dark-on-surface-muted': '#94A3B8',
+            'dark-outline': '#334155',
+            'dark-outline-subtle': '#1E293B',
+            'dark-status-dot': '#34D399',
+            'dark-status-text': '#86EFAC'
+          },
+          fontFamily: {
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Space Mono"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['58px', { lineHeight: '62px', letterSpacing: '-1.8px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }]
+          },
+          borderRadius: {
+            'xl': '16px',
+            '2xl': '24px',
+            '3xl': '28px',
+            'sculpt': '64px',
+            'full': '9999px'
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <!-- Modal Scrim Stage -->
+  <div class="min-h-[1024px] w-full bg-light-ink-card/55 dark:bg-dark-surface/85 flex items-center justify-center p-6 lg:p-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Full-Bleed Project Detail Popup Card (Exact Structure of Reference + v3 Components & Colors) -->
+    <section role="dialog" aria-modal="true" aria-labelledby="modal-project-title" class="relative w-full max-w-5xl h-[620px] sm:h-[660px] rounded-3xl bg-light-surface-bento dark:bg-dark-surface-bento border border-light-outline-subtle dark:border-dark-outline-subtle overflow-hidden">
+
+      <!-- Full-Bleed Project Preview Image -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgE41rhj6Yq52JDFtLy-3uURvf5dkmnS-bzO0koO4sOPbpJ1NQ5GsAIPbXliXAuOXvDL2QdWWpL-wWiyvVoryjFV75U78x6By0RyjMJYX8c0JpET0XIcwvps-MuoEr8RRsi3DeqXX6HrnKSsChhK5VcyyCmKVztRnnuZ-SMflU-MMlHL-Asph-S1k_SdBGQOqUxQ2G0g64txejNhirNArGfh6Cl5WfBPeZzkFjlPD7NXGaLSjtquHZ7H4" alt="PathBuddy mobile application screens showing itinerary, group details, and assembly point map" class="w-full h-full object-cover object-top">
+
+      <!-- Floating Dismiss Action (v3 Button Style) -->
+      <button type="button" aria-label="Close project details" class="absolute top-5 right-5 z-10 w-10 h-10 rounded-xl bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline-subtle dark:border-dark-outline-subtle hover:border-light-primary dark:hover:border-dark-primary inline-flex items-center justify-center transition-colors duration-150 cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+
+      <!-- Bottom Gradient Scrim & Project Details Overlay -->
+      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-light-ink-card via-light-ink-card/85 to-transparent px-6 sm:px-8 pb-6 pt-44 flex flex-col items-start gap-4">
+
+        <!-- Title + Inline Tech Stack Chips (v3 Obsidian Surface Parity) -->
+        <div class="flex flex-col items-start gap-2.5">
+          
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 id="modal-project-title" class="font-headline text-headline-lg text-light-on-ink" data-design-text-token="headline-lg">
+              PathBuddy
+            </h1>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-light-surface-card/10 border border-light-on-ink/15 text-light-on-ink font-label text-label-md" data-design-text-token="label-md">React Native</span>
+              <span class="px-2.5 py-1 rounded-lg bg-light-surface-card/10 border border-light-on-ink/15 text-light-on-ink font-label text-label-md" data-design-text-token="label-md">Expo</span>
+              <span class="px-2.5 py-1 rounded-lg bg-light-surface-card/10 border border-light-on-ink/15 text-light-on-ink font-label text-label-md" data-design-text-token="label-md">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-lg bg-light-surface-card/10 border border-light-on-ink/15 text-light-on-ink font-label text-label-md" data-design-text-token="label-md">Node.js</span>
+              <span class="px-2.5 py-1 rounded-lg bg-light-surface-card/10 border border-light-on-ink/15 text-light-on-ink font-label text-label-md" data-design-text-token="label-md">Express</span>
+              <span class="px-2.5 py-1 rounded-lg bg-light-surface-card/10 border border-light-on-ink/15 text-light-on-ink font-label text-label-md" data-design-text-token="label-md">MongoDB</span>
+              <span class="px-2.5 py-1 rounded-lg bg-light-surface-card/10 border border-light-on-ink/15 text-light-on-ink font-label text-label-md" data-design-text-token="label-md">Expo Router</span>
+              <span class="px-2.5 py-1 rounded-lg bg-light-surface-card/10 border border-light-on-ink/15 text-light-on-ink font-label text-label-md" data-design-text-token="label-md">JWT Authentication</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <p class="font-body text-body-md text-light-on-ink/90 max-w-4xl text-pretty" data-design-text-token="body-md">
+          PathBuddy is a pilgrimage group coordination app based on an idea proposed by another individual and independently designed and developed by me. It enables group management, day-by-day itinerary planning, announcements, and location-based check-ins.
+        </p>
+
+        <!-- Key Features (v3 Bento Tile Grid) -->
+        <div class="w-full flex flex-col gap-2.5">
+          <span class="font-label text-label-md text-light-on-ink-muted uppercase" data-design-text-token="label-md">Key Features</span>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 w-full">
+            <div class="rounded-xl bg-light-surface-card/10 border border-light-on-ink/15 px-3.5 py-2.5 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-dark-primary/15 text-dark-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              </span>
+              <span class="font-body text-body-sm text-light-on-ink leading-snug" data-design-text-token="body-sm">Group coordination</span>
+            </div>
+            <div class="rounded-xl bg-light-surface-card/10 border border-light-on-ink/15 px-3.5 py-2.5 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-dark-primary/15 text-dark-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              </span>
+              <span class="font-body text-body-sm text-light-on-ink leading-snug" data-design-text-token="body-sm">Trip planning</span>
+            </div>
+            <div class="rounded-xl bg-light-surface-card/10 border border-light-on-ink/15 px-3.5 py-2.5 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-dark-primary/15 text-dark-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              </span>
+              <span class="font-body text-body-sm text-light-on-ink leading-snug" data-design-text-token="body-sm">Announcements</span>
+            </div>
+            <div class="rounded-xl bg-light-surface-card/10 border border-light-on-ink/15 px-3.5 py-2.5 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-dark-primary/15 text-dark-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              </span>
+              <span class="font-body text-body-sm text-light-on-ink leading-snug" data-design-text-token="body-sm">Location check-ins</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Source Code CTA (v3 Primary Action Button) -->
+        <div class="pt-1">
+          <a href="#pathbuddy-source" class="px-4 py-2.5 rounded-2xl bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline-subtle dark:border-dark-outline-subtle hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-150 inline-flex items-center justify-between gap-5">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Source Code</span>
+            <span class="w-8 h-8 rounded-lg bg-light-surface-bento dark:bg-dark-surface-bento text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </span>
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

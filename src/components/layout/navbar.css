@@ -4,6 +4,90 @@
 
 }
 
+.theme-switch{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    width:52px;
+
+    height:28px;
+
+    padding:3px;
+
+    border-radius:999px;
+
+    background:rgba(148,163,184,.25);
+
+    border:1px solid rgba(148,163,184,.35);
+
+    cursor:pointer;
+
+    flex-shrink:0;
+
+    transition:background .25s ease, border-color .25s ease, box-shadow .25s ease;
+
+}
+
+.theme-switch.is-dark{
+
+    background:linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-secondary)
+    );
+
+    border-color:transparent;
+
+    box-shadow:0 4px 14px rgba(37,99,235,.35);
+
+}
+
+.theme-switch:focus-visible{
+
+    outline:2px solid var(--color-primary);
+
+    outline-offset:3px;
+
+}
+
+.theme-switch-knob{
+
+    width:20px;
+
+    height:20px;
+
+    border-radius:999px;
+
+    background:#ffffff;
+
+    box-shadow:0 2px 6px rgba(15,23,42,.2);
+
+    display:block;
+
+}
+
+.theme-switch.is-dark .theme-switch-knob{
+
+    background:#f8fafc;
+
+    box-shadow:0 2px 8px rgba(15,23,42,.35);
+
+}
+
+@media (prefers-reduced-motion:reduce){
+
+    .theme-switch{
+
+        transition:none;
+
+    }
+
+}
+
 .nav-link.active{
 
     color:var(--color-primary);

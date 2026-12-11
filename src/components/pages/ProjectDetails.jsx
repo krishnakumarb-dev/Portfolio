@@ -2,6 +2,7 @@ import "./projectDetails.css";
 
 import { useParams } from "react-router-dom";
 import projects from "../../data/projects";
+import NotFound from "./NotFound";
 
 function ProjectDetails() {
 
@@ -12,24 +13,7 @@ function ProjectDetails() {
     );
 
     if (!project) {
-
-        return (
-
-            <div
-                style={{
-                    minHeight: "100vh",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                }}
-            >
-
-                <h1>Project Not Found</h1>
-
-            </div>
-
-        );
-
+        return <NotFound />;
     }
 
     return (

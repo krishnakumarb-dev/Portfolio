@@ -1,60 +1,19 @@
-.scroll-top{
-
-    position:fixed;
-
-    right:30px;
-
-    bottom:30px;
-
-    width:52px;
-
-    height:52px;
-
-    border:none;
-
-    border-radius:50%;
-
-    background:var(--color-primary);
-
-    color:#fff;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    cursor:pointer;
-
-    box-shadow:0 12px 30px rgba(37,99,235,.25);
-
-    transition:
-        opacity .35s ease,
-        transform .35s ease,
-        background .3s ease;
-
-    opacity:0;
-
-    transform:translateY(20px) scale(.8);
-
-    pointer-events:none;
-
-    z-index:999;
-
+.scroll-top {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-.scroll-top.show{
-
-    opacity:1;
-
-    transform:translateY(0) scale(1);
-
-    pointer-events:auto;
-
+.scroll-top-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.scroll-top:hover{
-
-    transform:translateY(-4px) scale(1.05);
-
+.scroll-top:hover .scroll-top-icon {
+  transform: translate3d(0, -2px, 0);
 }

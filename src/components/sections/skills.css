@@ -54,6 +54,8 @@
 
     flex-wrap:wrap;
 
+    align-items:center;
+
     gap:18px;
 
     font-size:2rem;
@@ -84,5 +86,15 @@ grid-template-columns:1fr;
     font-weight:600;
 
     color:var(--color-primary);
+
+}
+
+.skill-item{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
 
 }

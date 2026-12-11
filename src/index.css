@@ -1,6 +1,65 @@
 @import "tailwindcss";
-
 @import "./styles/globals.css";
 @import "./styles/utilities.css";
 @import "./styles/animations.css";
 @import "./styles/scrollbar.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-light-primary: #1E293B;
+  --color-light-primary-hover: #0F172A;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-soft: #E6EBF2;
+  --color-light-on-primary-soft: #1E293B;
+  --color-light-surface: #F5F6F8;
+  --color-light-surface-card: #FFFFFF;
+  --color-light-surface-bento: #EAEDF2;
+  --color-light-ink-card: #141821;
+  --color-light-on-ink: #F8FAFC;
+  --color-light-on-ink-muted: #94A3B8;
+  --color-light-ink-divider: #283040;
+  --color-light-on-surface: #111827;
+  --color-light-on-surface-muted: #4B5563;
+  --color-light-outline: #CBD5E1;
+  --color-light-outline-subtle: #E2E8F0;
+  --color-light-status-dot: #22C55E;
+  --color-light-status-text: #86EFAC;
+
+  --color-dark-primary: #93C5FD;
+  --color-dark-primary-hover: #BFDBFE;
+  --color-dark-on-primary: #0F172A;
+  --color-dark-primary-soft: #1E293B;
+  --color-dark-on-primary-soft: #E2E8F0;
+  --color-dark-surface: #0D1017;
+  --color-dark-surface-card: #141821;
+  --color-dark-surface-bento: #1C222E;
+  --color-dark-ink-card: #1C222E;
+  --color-dark-on-ink: #F8FAFC;
+  --color-dark-on-ink-muted: #94A3B8;
+  --color-dark-ink-divider: #2D3648;
+  --color-dark-on-surface: #F1F5F9;
+  --color-dark-on-surface-muted: #94A3B8;
+  --color-dark-outline: #334155;
+  --color-dark-outline-subtle: #1E293B;
+  --color-dark-status-dot: #34D399;
+  --color-dark-status-text: #86EFAC;
+
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Space Mono", monospace;
+
+  --radius-sculpt: 64px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}

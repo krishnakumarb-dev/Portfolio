@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|resume/|favicon\\.ico|og-image\\.webp|robots\\.txt|site\\.webmanifest).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
