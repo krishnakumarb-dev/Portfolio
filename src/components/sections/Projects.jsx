@@ -1,11 +1,17 @@
 import "./projects.css";
 import { useState, useRef, useCallback, useLayoutEffect } from "react";
-import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import projects from "../../data/projects";
 import Reveal from "../common/Reveal";
 import ProjectDetailsModal from "./ProjectDetailsModal";
 
 const FILTERS = ["All", "App", "Web"];
+const PROJECT_LAYOUT_TRANSITION = {
+  type: "spring",
+  stiffness: 190,
+  damping: 28,
+  mass: 1,
+};
 
 export function ProjectDescriptionPreview({ text, onSeeMore }) {
   const containerRef = useRef(null);
@@ -128,7 +134,7 @@ function Projects() {
   }, []);
 
   return (
-    <>
+    <LayoutGroup id="project-card-transitions">
       <Reveal>
         <section
           id="projects"
@@ -197,8 +203,14 @@ function Projects() {
             {/* 3-Column Project Showcase Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {filteredProjects.map((project) => (
-                <article
+                <motion.article
                   key={project.id}
+                  layoutId={`project-card-${project.id}`}
+                  transition={{
+                    layout: shouldReduceMotion
+                      ? { duration: 0.01 }
+                      : PROJECT_LAYOUT_TRANSITION,
+                  }}
                   ref={(el) => {
                     cardRefs.current[project.id] = el;
                   }}
@@ -207,7 +219,13 @@ function Projects() {
                 >
                   {/* Top 2:1 Thumbnail Stage */}
                   <div className="w-full aspect-[2/1] bg-light-surface-bento dark:bg-dark-surface-bento border-b border-light-outline-subtle dark:border-dark-outline-subtle overflow-hidden shrink-0">
-                    <img
+                    <motion.img
+                      layoutId={`project-image-${project.id}`}
+                      transition={{
+                        layout: shouldReduceMotion
+                          ? { duration: 0.01 }
+                          : PROJECT_LAYOUT_TRANSITION,
+                      }}
                       src={project.thumbnail}
                       alt={project.title}
                       className={`w-full h-full object-cover object-center${
@@ -225,9 +243,17 @@ function Projects() {
                       {project.category === "App" ? "Mobile App" : "Web App"}
                     </span>
 
-                    <h3 className="font-headline text-[22px] leading-[28px] tracking-[-0.4px] font-bold text-light-on-surface dark:text-dark-on-surface">
+                    <motion.h3
+                      layoutId={`project-title-${project.id}`}
+                      transition={{
+                        layout: shouldReduceMotion
+                          ? { duration: 0.01 }
+                          : PROJECT_LAYOUT_TRANSITION,
+                      }}
+                      className="font-headline text-[22px] leading-[28px] tracking-[-0.4px] font-bold text-light-on-surface dark:text-dark-on-surface"
+                    >
                       {project.title}
-                    </h3>
+                    </motion.h3>
 
                     <ProjectDescriptionPreview
                       text={project.description}
@@ -235,7 +261,13 @@ function Projects() {
                     />
 
                     <div className="w-full mt-auto pt-2.5">
-                      <a
+                      <motion.a
+                        layoutId={`project-source-code-${project.id}`}
+                        transition={{
+                          layout: shouldReduceMotion
+                            ? { duration: 0.01 }
+                            : PROJECT_LAYOUT_TRANSITION,
+                        }}
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -251,24 +283,26 @@ function Projects() {
                         >
                           arrow_outward
                         </span>
-                      </a>
+                      </motion.a>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
           </div>
         </section>
       </Reveal>
 
-      {selectedProject && (
-        <ProjectDetailsModal
-          key={selectedProject.id}
-          project={selectedProject}
-          onCloseComplete={handleCloseComplete}
-        />
-      )}
-    </>
+      <AnimatePresence onExitComplete={handleCloseComplete}>
+        {selectedProject && (
+          <ProjectDetailsModal
+            key={selectedProject.id}
+            project={selectedProject}
+            onCloseComplete={() => setSelectedProject(null)}
+          />
+        )}
+      </AnimatePresence>
+    </LayoutGroup>
   );
 }
 

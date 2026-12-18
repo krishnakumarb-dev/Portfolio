@@ -1,45 +1,33 @@
-import { useEffect, useState, useCallback, useRef } from "react";
+import {
+  useEffect,
+  useState,
+  useCallback,
+  useRef,
+} from "react";
 import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 
-const MODAL_OPEN_TRANSITION = { duration: 0.22, ease: [0.22, 1, 0.36, 1] };
-const MODAL_CLOSE_TRANSITION = { duration: 0.18, ease: [0.22, 1, 0.36, 1] };
+const SHARED_CARD_TRANSITION = {
+  type: "spring",
+  stiffness: 190,
+  damping: 28,
+  mass: 1,
+};
 
 function ProjectDetailsModal({ project, onCloseComplete }) {
   const shouldReduceMotion = useReducedMotion();
-  const [isClosing, setIsClosing] = useState(false);
   const [imgSrc, setImgSrc] = useState(
     project.popupImage || project.thumbnail
   );
-  const isClosingRef = useRef(false);
-  const completedRef = useRef(false);
-  const closeTimerRef = useRef(null);
   const scrollRef = useRef(null);
 
   useEffect(() => {
     setImgSrc(project.popupImage || project.thumbnail);
   }, [project]);
 
-  const finishClose = useCallback(() => {
-    if (completedRef.current) return;
-    completedRef.current = true;
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
+  const requestClose = useCallback(() => {
     onCloseComplete();
   }, [onCloseComplete]);
-
-  const requestClose = useCallback(() => {
-    if (isClosingRef.current) return;
-    isClosingRef.current = true;
-    setIsClosing(true);
-
-    const delay = shouldReduceMotion ? 100 : 190;
-    closeTimerRef.current = setTimeout(() => {
-      finishClose();
-    }, delay);
-  }, [finishClose, shouldReduceMotion]);
 
   useEffect(() => {
     const lockedScrollX = window.scrollX;
@@ -97,27 +85,27 @@ function ProjectDetailsModal({ project, onCloseComplete }) {
       window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("keydown", handleKeyDown);
-      if (closeTimerRef.current) {
-        clearTimeout(closeTimerRef.current);
-      }
     };
   }, [requestClose]);
 
   const categoryLabel =
     project.category === "App" ? "Mobile App" : "Web App";
 
-  const transition = shouldReduceMotion
-    ? { duration: 0.1 }
-    : isClosing
-    ? MODAL_CLOSE_TRANSITION
-    : MODAL_OPEN_TRANSITION;
+  const sharedTransition = shouldReduceMotion
+    ? { duration: 0.01 }
+    : SHARED_CARD_TRANSITION;
 
   return createPortal(
     <motion.div
       className="fixed inset-0 z-[1000] bg-light-ink-card/55 dark:bg-dark-surface/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 lg:p-10"
       initial={{ opacity: 0 }}
-      animate={{ opacity: isClosing ? 0 : 1 }}
-      transition={transition}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={
+        shouldReduceMotion
+          ? { duration: 0.01 }
+          : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
+      }
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           requestClose();
@@ -125,28 +113,12 @@ function ProjectDetailsModal({ project, onCloseComplete }) {
       }}
     >
       <motion.div
+        layoutId={`project-card-${project.id}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`modal-project-title-${project.id}`}
         className="relative w-full max-w-5xl max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-3rem)] lg:max-h-[calc(100vh-5rem)] rounded-3xl bg-light-surface-card dark:bg-dark-surface-card border border-light-outline-subtle dark:border-dark-outline-subtle overflow-hidden shadow-2xl flex flex-col"
-        initial={
-          shouldReduceMotion
-            ? { opacity: 0 }
-            : { opacity: 0, scale: 0.96, y: 10 }
-        }
-        animate={
-          shouldReduceMotion
-            ? { opacity: isClosing ? 0 : 1 }
-            : isClosing
-            ? { opacity: 0, scale: 0.96, y: 10 }
-            : { opacity: 1, scale: 1, y: 0 }
-        }
-        transition={transition}
-        onAnimationComplete={() => {
-          if (isClosing) {
-            finishClose();
-          }
-        }}
+        transition={{ layout: sharedTransition }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Floating Dismiss Action */}
@@ -172,7 +144,9 @@ function ProjectDetailsModal({ project, onCloseComplete }) {
         >
           {/* Top Visual Showcase Stage */}
           <div className="w-full h-[200px] sm:h-[320px] bg-light-surface-bento dark:bg-dark-surface-bento border-b border-light-outline-subtle dark:border-dark-outline-subtle overflow-hidden shrink-0">
-            <img
+            <motion.img
+              layoutId={`project-image-${project.id}`}
+              transition={{ layout: sharedTransition }}
               src={imgSrc}
               alt={project.title}
               onError={() => {
@@ -205,12 +179,14 @@ function ProjectDetailsModal({ project, onCloseComplete }) {
                   </span>
                 </div>
 
-                <h1
+                <motion.h1
+                  layoutId={`project-title-${project.id}`}
+                  transition={{ layout: sharedTransition }}
                   id={`modal-project-title-${project.id}`}
                   className="font-headline text-[32px] leading-[38px] tracking-[-0.75px] font-bold text-light-on-surface dark:text-dark-on-surface"
                 >
                   {project.title}
-                </h1>
+                </motion.h1>
 
                 <p className="font-body text-[15px] leading-[24px] text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty">
                   {project.description}
@@ -267,7 +243,9 @@ function ProjectDetailsModal({ project, onCloseComplete }) {
 
               <div className="flex flex-col gap-2.5">
                 {project.github && (
-                  <a
+                  <motion.a
+                    layoutId={`project-source-code-${project.id}`}
+                    transition={{ layout: sharedTransition }}
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -284,7 +262,7 @@ function ProjectDetailsModal({ project, onCloseComplete }) {
                         arrow_outward
                       </span>
                     </span>
-                  </a>
+                  </motion.a>
                 )}
 
                 {project.live && (

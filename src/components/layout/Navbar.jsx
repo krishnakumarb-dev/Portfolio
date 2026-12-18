@@ -1,9 +1,10 @@
 import "./navbar.css";
 import { useRef, useEffect, useState } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import useTheme from "../../hooks/useTheme";
 import useActiveSection from "../../hooks/useActiveSection";
+import OdometerClock from "../common/OdometerClock";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
@@ -60,12 +61,12 @@ function Navbar() {
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, "home")}
-            className="flex items-center gap-3 shrink-0"
+            className="flex items-center gap-2 sm:gap-3 min-w-0"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-full bg-light-ink-card dark:bg-dark-ink-card text-light-on-ink dark:text-dark-on-ink inline-flex items-center justify-center font-headline text-[15px] font-semibold">
+            <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-full bg-light-ink-card dark:bg-dark-ink-card text-light-on-ink dark:text-dark-on-ink inline-flex items-center justify-center font-headline text-[15px] font-semibold shrink-0">
               KK
             </span>
-            <span className="font-headline text-[15px] sm:text-[16px] leading-[24px] font-semibold text-light-on-surface dark:text-dark-on-surface">
+            <span className="font-headline text-[14px] sm:text-[16px] leading-[24px] font-semibold text-light-on-surface dark:text-dark-on-surface truncate">
               Krishna Kumar
             </span>
           </a>
@@ -108,8 +109,13 @@ function Navbar() {
             </nav>
           </LayoutGroup>
 
-          {/* Right: Theme Switch + Mobile Menu Button */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* Right: Live Clock + Divider + Theme Switch + Mobile Menu Button */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <OdometerClock />
+            <span
+              className="w-px h-5 bg-light-outline-subtle dark:bg-dark-outline shrink-0"
+              aria-hidden="true"
+            />
             <button
               type="button"
               role="switch"
@@ -120,28 +126,54 @@ function Navbar() {
             >
               <motion.span
                 className="theme-switch-knob"
+                aria-hidden="true"
                 initial={false}
                 animate={{
-                  x: isDark ? 24 : 0,
+                  x: isDark ? 32 : 0,
                   scaleX:
                     shouldReduceMotion || !hasMountedRef.current
                       ? 1
-                      : [1, 1.32, 1],
+                      : [1, 1.24, 0.94, 1],
                   scaleY:
                     shouldReduceMotion || !hasMountedRef.current
                       ? 1
-                      : [1, 0.9, 1],
+                      : [1, 0.88, 1.05, 1],
                 }}
                 transition={
                   shouldReduceMotion
                     ? { duration: 0.01 }
                     : {
-                        x: { duration: 0.26, ease: [0.32, 0.72, 0, 1] },
-                        scaleX: { duration: 0.26, times: [0, 0.45, 1], ease: "easeInOut" },
-                        scaleY: { duration: 0.26, times: [0, 0.45, 1], ease: "easeInOut" },
+                        x: {
+                          type: "spring",
+                          stiffness: 460,
+                          damping: 32,
+                          mass: 0.75,
+                        },
+                        scaleX: {
+                          duration: 0.3,
+                          times: [0, 0.4, 0.75, 1],
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                        scaleY: {
+                          duration: 0.3,
+                          times: [0, 0.4, 0.75, 1],
+                          ease: [0.22, 1, 0.36, 1],
+                        },
                       }
                 }
               />
+              <span
+                className={`theme-switch-icon${!isDark ? " is-active" : ""}`}
+                aria-hidden="true"
+              >
+                <Sun size={15} strokeWidth={2.1} />
+              </span>
+              <span
+                className={`theme-switch-icon${isDark ? " is-active" : ""}`}
+                aria-hidden="true"
+              >
+                <Moon size={15} strokeWidth={2.1} />
+              </span>
             </button>
 
             <button

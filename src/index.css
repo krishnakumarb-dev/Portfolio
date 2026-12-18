@@ -63,3 +63,33 @@
   direction: ltr;
   vertical-align: middle;
 }
+
+@property --theme-reveal-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--theme-reveal-x, 100%) var(--theme-reveal-y, 0%),
+    #000 max(0px, calc(var(--theme-reveal-r) - 18px)),
+    transparent var(--theme-reveal-r)
+  );
+  mask-image: radial-gradient(
+    circle at var(--theme-reveal-x, 100%) var(--theme-reveal-y, 0%),
+    #000 max(0px, calc(var(--theme-reveal-r) - 18px)),
+    transparent var(--theme-reveal-r)
+  );
+}
