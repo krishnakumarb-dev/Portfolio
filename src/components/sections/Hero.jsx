@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import "./hero.css";
 import profileLight from "../../assets/images/profile/profile-light.webp";
+import MagneticButton, { MagneticItem } from "../common/MagneticButton";
 
 const HERO_INTRO_TEXT =
   "I build modern web and Android apps that solve real problems and deliver smooth, user-friendly experiences.";
@@ -108,58 +109,76 @@ function Hero() {
           {/* Modern Split Action Dock */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             {/* 3. View Projects button: slides from left after Download Resume */}
-            <motion.button
-              type="button"
-              onClick={scrollToProjects}
+            <motion.div
               initial={skipIntro ? false : { opacity: 0, x: -44 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.58, delay: 0.4, ease: SLIDE_EASE }}
-              className="sm:col-span-6 group rounded-2xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover p-4 flex items-center justify-between gap-4 transition-colors duration-150 cursor-pointer text-left"
+              className="sm:col-span-6"
             >
-              <div className="flex flex-col">
-                <span className="font-body text-[14px] leading-[20px] font-semibold">
-                  View Projects
-                </span>
-                <span className="font-label text-[12px] leading-[16px] tracking-[0.4px] font-medium opacity-80">
-                  6+ Projects
-                </span>
-              </div>
-              <span className="w-9 h-9 rounded-xl bg-light-on-primary/15 dark:bg-dark-on-primary/15 inline-flex items-center justify-center shrink-0">
-                <span
-                  className="material-symbols-outlined text-[20px]"
-                  aria-hidden="true"
+              <MagneticButton className="w-full h-full">
+                <button
+                  type="button"
+                  onClick={scrollToProjects}
+                  className="w-full h-full group rounded-2xl bg-light-ink-card dark:bg-dark-ink-card text-light-on-ink dark:text-dark-on-ink dark:border dark:border-dark-ink-divider hover:bg-light-primary-hover dark:hover:bg-dark-surface-bento p-4 flex items-center justify-between gap-4 transition-colors duration-150 cursor-pointer text-left"
                 >
-                  arrow_outward
-                </span>
-              </span>
-            </motion.button>
+                  <MagneticItem strength={0.4} className="flex flex-col">
+                    <span className="font-body text-[14px] leading-[20px] font-semibold">
+                      View Projects
+                    </span>
+                    <span className="font-label text-[12px] leading-[16px] tracking-[0.4px] font-medium opacity-80">
+                      6+ Projects
+                    </span>
+                  </MagneticItem>
+                  <MagneticItem
+                    strength={0.75}
+                    className="w-9 h-9 rounded-xl bg-light-on-ink/15 dark:bg-dark-on-ink/15 inline-flex items-center justify-center shrink-0"
+                  >
+                    <span
+                      className="material-symbols-outlined text-[20px]"
+                      aria-hidden="true"
+                    >
+                      arrow_outward
+                    </span>
+                  </MagneticItem>
+                </button>
+              </MagneticButton>
+            </motion.div>
 
             {/* 2. Download Resume button: slides from left second */}
-            <motion.a
-              href="/resume/Krishna_Kumar_Resume.pdf"
-              download
+            <motion.div
               initial={skipIntro ? false : { opacity: 0, x: -44 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.58, delay: 0.24, ease: SLIDE_EASE }}
-              className="sm:col-span-6 rounded-2xl bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary p-4 flex items-center justify-between gap-4 transition-colors duration-150 text-left"
+              className="sm:col-span-6"
             >
-              <div className="flex flex-col">
-                <span className="font-body text-[14px] leading-[20px] font-semibold">
-                  Download Resume
-                </span>
-                <span className="font-label text-[12px] leading-[16px] tracking-[0.4px] font-medium text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                  PDF · Updated 2026
-                </span>
-              </div>
-              <span className="w-9 h-9 rounded-xl bg-light-surface-bento dark:bg-dark-surface-bento text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0">
-                <span
-                  className="material-symbols-outlined text-[20px]"
-                  aria-hidden="true"
-                >
+              <MagneticButton className="w-full h-full">
+                <a
+                  href="/resume/Krishna_Kumar_Resume.pdf"
                   download
-                </span>
-              </span>
-            </motion.a>
+                  className="w-full h-full rounded-2xl bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary p-4 flex items-center justify-between gap-4 transition-colors duration-150 text-left"
+                >
+                  <MagneticItem strength={0.4} className="flex flex-col">
+                    <span className="font-body text-[14px] leading-[20px] font-semibold">
+                      Download Resume
+                    </span>
+                    <span className="font-label text-[12px] leading-[16px] tracking-[0.4px] font-medium text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                      PDF · Updated 2026
+                    </span>
+                  </MagneticItem>
+                  <MagneticItem
+                    strength={0.75}
+                    className="w-9 h-9 rounded-xl bg-light-surface-bento dark:bg-dark-surface-bento text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0"
+                  >
+                    <span
+                      className="material-symbols-outlined text-[20px]"
+                      aria-hidden="true"
+                    >
+                      download
+                    </span>
+                  </MagneticItem>
+                </a>
+              </MagneticButton>
+            </motion.div>
           </div>
 
           {/* 4. Unified Proof Bar (Professional Highlights): slides from left fourth */}
